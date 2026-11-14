@@ -872,7 +872,10 @@ mod tests {
             "do not run build commands from the working directory root; use the build folder instead",
         );
         queue
-            .enqueue_candidates(&SessionId::new("session"), &[contradiction.clone()])
+            .enqueue_candidates(
+                &SessionId::new("session"),
+                std::slice::from_ref(&contradiction),
+            )
             .unwrap();
 
         ReviewModeProcessor::apply_project(root).unwrap();
@@ -926,7 +929,10 @@ mod tests {
         let queue = ReviewQueue::open_project(root).unwrap();
         let contradiction = candidate("do not use tabs for indentation; use spaces instead");
         queue
-            .enqueue_candidates(&SessionId::new("session"), &[contradiction.clone()])
+            .enqueue_candidates(
+                &SessionId::new("session"),
+                std::slice::from_ref(&contradiction),
+            )
             .unwrap();
 
         ReviewModeProcessor::apply_project(root).unwrap();

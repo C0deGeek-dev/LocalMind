@@ -679,7 +679,10 @@ fn a_plain_copy_of_the_same_sentence_does_not_replace_a_lesson_with_hindsight() 
         None,
     ));
     queue
-        .enqueue_candidates(&SessionId::new("retrospective"), &[tested.clone()])
+        .enqueue_candidates(
+            &SessionId::new("retrospective"),
+            std::slice::from_ref(&tested),
+        )
         .unwrap();
 
     let extracted = CandidateLesson::new(

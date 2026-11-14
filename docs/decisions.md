@@ -4,6 +4,17 @@ Durable, engine-internal architecture decisions for LocalMind. Host-side
 decisions live with the host; this file records choices that hold regardless
 of which host embeds the engine.
 
+## D-LM-0057 — Use patched bundled SQLite with a Rust 1.89 source floor
+
+- **Date**: 2026-11-14
+- **Status**: accepted
+
+Rusqlite 0.41.0 and libsqlite3-sys 0.39.1 replace the bundled SQLite affected
+by RUSTSEC-2026-0459. Rust 1.89 is the source minimum for the engine and its
+standalone CI. Bundled SQLite, statement caching and fallible unsigned
+conversions retain the existing storage API and database behavior. The optional
+wasm backend is disabled for the supported native hosts.
+
 ## D-LM-0056 — One renderer shows a candidate's hindsight and lab results, in words that do not overclaim
 
 - **Date**: 2026-10-02

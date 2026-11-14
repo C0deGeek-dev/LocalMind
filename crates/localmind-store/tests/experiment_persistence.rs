@@ -177,7 +177,9 @@ fn resubmitting_a_candidate_with_a_new_result_keeps_the_result() {
     let session = SessionId::new("session");
     let bare = candidate(&[fact("repo@aaa#migrate.log", "sha256:01")]);
 
-    queue.enqueue_candidates(&session, &[bare.clone()]).unwrap();
+    queue
+        .enqueue_candidates(&session, std::slice::from_ref(&bare))
+        .unwrap();
 
     // Results are not identity, so this is a restatement of the same lesson —
     // which must not be the reason the new result is lost.
@@ -235,7 +237,7 @@ fn no_verdict_changes_an_automatic_review_decision() {
             let dir = project(mode);
             let queue = ReviewQueue::open_project(dir.path()).unwrap();
             queue
-                .enqueue_candidates(&SessionId::new("session"), &[candidate.clone()])
+                .enqueue_candidates(&SessionId::new("session"), std::slice::from_ref(candidate))
                 .unwrap();
             let report = ReviewModeProcessor::apply_project(dir.path()).unwrap();
             let items = queue.list().unwrap();
@@ -291,7 +293,7 @@ fn a_harmful_result_holds_a_lesson_for_a_person_in_every_mode() {
         let dir = project(mode);
         let queue = ReviewQueue::open_project(dir.path()).unwrap();
         queue
-            .enqueue_candidates(&SessionId::new("session"), &[harmful.clone()])
+            .enqueue_candidates(&SessionId::new("session"), std::slice::from_ref(&harmful))
             .unwrap();
         let report = ReviewModeProcessor::apply_project(dir.path()).unwrap();
         let item = queue.list().unwrap().remove(0);
@@ -419,7 +421,7 @@ fn tested_item(dir: &std::path::Path, verdict: LabVerdict) -> (ReviewQueue, Cand
         .clone()
         .with_experiment(result(&bare, EvidenceTier::Uplift, verdict));
     queue
-        .enqueue_candidates(&SessionId::new("session"), &[tested.clone()])
+        .enqueue_candidates(&SessionId::new("session"), std::slice::from_ref(&tested))
         .unwrap();
     (queue, tested)
 }
@@ -559,7 +561,10 @@ fn a_rewrite_can_correct_the_analysis_and_refuses_an_empty_change() {
         .with_proposed_lesson(SUMMARY);
     let with_hindsight = candidate(&facts).with_hindsight(draft);
     queue
-        .enqueue_candidates(&SessionId::new("session"), &[with_hindsight.clone()])
+        .enqueue_candidates(
+            &SessionId::new("session"),
+            std::slice::from_ref(&with_hindsight),
+        )
         .unwrap();
 
     let refuse =

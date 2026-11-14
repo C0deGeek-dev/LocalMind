@@ -18,11 +18,11 @@ jobs:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: "1.82"
+          toolchain: "1.89"
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
       # Prebuilt nextest binary; install-action does not build from source, so
-      # the pinned 1.82 toolchain does not constrain the runner version.
+      # the pinned 1.89 toolchain does not constrain the runner version.
       - uses: taiki-e/install-action@nextest
       - run: cargo fmt --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
@@ -40,10 +40,8 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-deny,cargo-audit,cargo-machete
-      # rust-toolchain.toml pins MSRV 1.82, whose cargo cannot parse a
-      # transitive dependency's edition-2024 manifest metadata; `+stable`
-      # runs the check with the toolchain installed above instead of the
-      # pinned override.
+      # Supply-chain tools use the runner's stable compiler independently of
+      # the engine's pinned source MSRV.
       - run: cargo +stable deny --locked check
       - run: cargo audit
       - run: cargo machete

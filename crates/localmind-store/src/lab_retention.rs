@@ -154,7 +154,7 @@ mod tests {
             now,
         );
 
-        let plan = plan_lab_sweep(&root(), &[real.clone()], now);
+        let plan = plan_lab_sweep(&root(), std::slice::from_ref(&real), now);
 
         assert!(
             plan.retention.prunable.is_empty(),
@@ -170,7 +170,7 @@ mod tests {
         sibling_root.push("-archive");
         let sibling = at(PathBuf::from(sibling_root).join("check.log"), 90, now);
 
-        let plan = plan_lab_sweep(&root(), &[sibling.clone()], now);
+        let plan = plan_lab_sweep(&root(), std::slice::from_ref(&sibling), now);
         assert_eq!(ids(&plan.refused), ids(&[sibling]));
     }
 
@@ -189,7 +189,7 @@ mod tests {
             now,
         );
 
-        let plan = plan_lab_sweep(&root(), &[escaping.clone()], now);
+        let plan = plan_lab_sweep(&root(), std::slice::from_ref(&escaping), now);
         assert_eq!(ids(&plan.refused), ids(&[escaping]));
     }
 
@@ -198,7 +198,7 @@ mod tests {
         let now = SystemTime::now();
         let itself = at(root(), 90, now);
 
-        let plan = plan_lab_sweep(&root(), &[itself.clone()], now);
+        let plan = plan_lab_sweep(&root(), std::slice::from_ref(&itself), now);
         assert_eq!(ids(&plan.refused), ids(&[itself]));
     }
 
@@ -208,7 +208,7 @@ mod tests {
         let inside = at(root().join("run-1").join("check.log"), 90, now);
 
         for bad_root in [PathBuf::from("relative/lab"), root().join("..").join("lab")] {
-            let plan = plan_lab_sweep(&bad_root, &[inside.clone()], now);
+            let plan = plan_lab_sweep(&bad_root, std::slice::from_ref(&inside), now);
             assert!(plan.retention.prunable.is_empty());
             assert_eq!(
                 plan.refused.len(),

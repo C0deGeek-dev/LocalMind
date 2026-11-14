@@ -215,8 +215,8 @@ fn a_deleted_memory_reaches_the_peer_as_one_review_gated_tombstone() {
         "a peer tombstone must never auto-delete active memory"
     );
     assert_eq!(
-        store_b.list_stale_candidates().unwrap(),
-        [memory_id.clone()]
+        store_b.list_stale_candidates().unwrap().as_slice(),
+        std::slice::from_ref(&memory_id)
     );
 
     let unchanged_export = SyncEngine::open(a.path()).run(folder.path()).unwrap();

@@ -1802,7 +1802,7 @@ impl MemoryPersistence {
     /// them to appear in the body, so one incidental token cannot make a large
     /// unrelated memory eligible; two-term queries keep single-term recall (the
     /// weaker hit still ranks below full matches).
-
+    ///
     /// Merge project and global keyword hits by **relevance**, with the project
     /// store winning duplicates.
     ///

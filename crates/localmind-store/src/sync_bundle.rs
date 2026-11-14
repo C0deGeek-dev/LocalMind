@@ -436,13 +436,13 @@ mod tests {
     fn diff_produces_create_then_update_then_supersede_and_skips_unchanged() {
         let cursor = SyncCursor::default();
         let e1 = entry("m1", "first", vec![]);
-        let (ops, cursor) = cursor.diff(&[e1.clone()], "PC");
+        let (ops, cursor) = cursor.diff(std::slice::from_ref(&e1), "PC");
         assert_eq!(ops.len(), 1);
         assert_eq!(ops[0].kind, OpKind::Create);
         assert_eq!(ops[0].origin_device, "PC");
 
         // Re-diffing the same entry produces nothing (idempotent, no echo).
-        let (none, cursor) = cursor.diff(&[e1.clone()], "PC");
+        let (none, cursor) = cursor.diff(std::slice::from_ref(&e1), "PC");
         assert!(none.is_empty());
 
         // An edited body is an Update.

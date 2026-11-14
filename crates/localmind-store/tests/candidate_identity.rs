@@ -229,7 +229,7 @@ fn a_hindsight_carrying_candidate_survives_the_store_round_trip_intact() {
     let candidate = candidate(&facts).with_hindsight(draft(&facts));
 
     queue
-        .enqueue_candidates(&SessionId::new("session"), &[candidate.clone()])
+        .enqueue_candidates(&SessionId::new("session"), std::slice::from_ref(&candidate))
         .unwrap();
 
     let items = queue.list().unwrap();

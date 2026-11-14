@@ -18,7 +18,7 @@ license = "PolyForm-Noncommercial-1.0.0"
 authors = ["David <David@c0degeek.dev>", "Bram (C0deGeek.dev)"]
 repository = "https://github.com/C0deGeek-dev/LocalMind"
 homepage = "https://github.com/C0deGeek-dev/LocalMind"
-rust-version = "1.82"
+rust-version = "1.89"
 
 [workspace.dependencies]
 anyhow = "=1.0.103"
@@ -29,7 +29,7 @@ fs2 = "=0.4.3"
 getrandom = "=0.2.15"
 regex = "=1.11.3"
 sha2 = "=0.10.8"
-rusqlite = { version = "=0.32.1", features = ["bundled"] }
+rusqlite = { version = "=0.41.0", default-features = false, features = ["bundled", "cache", "fallible_uint"] }
 serde = { version = "=1.0.228", features = ["derive"] }
 serde_json = "=1.0.150"
 streaming-iterator = "=0.1.9"
