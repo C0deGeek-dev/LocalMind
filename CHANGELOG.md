@@ -5,6 +5,11 @@ Notable changes, newest first. Contract-relevant entries reference
 
 ## Unreleased
 
+- **Dependency advisories fixed rather than waived.** `time` moves to 0.3.55
+  (RUSTSEC-2026-0009) and `url` to 2.5.9 (RUSTSEC-2026-0592). The 1.82-era
+  resolution pins for `url`/`idna_adapter` are gone, and `cargo audit` and
+  `cargo deny` carry no advisory exceptions.
+
 ## v6.0.0 - 2026-10-26
 
 Coordinated LocalX release.
