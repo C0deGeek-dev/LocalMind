@@ -5,6 +5,10 @@ Notable changes, newest first. Contract-relevant entries reference
 
 ## Unreleased
 
+- Windows: the binaries link the C runtime statically, so they start on a
+  Windows without the Visual C++ Redistributable (a fresh install has none);
+  the release checks every shipped binary for runtime imports.
+
 - **Dependency advisories fixed rather than waived.** `time` moves to 0.3.55
   (RUSTSEC-2026-0009) and `url` to 2.5.9 (RUSTSEC-2026-0592). The 1.82-era
   resolution pins for `url`/`idna_adapter` are gone, and `cargo audit` and
